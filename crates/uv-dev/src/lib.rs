@@ -1,5 +1,3 @@
-use std::env;
-
 use anyhow::Result;
 use clap::Parser;
 use tracing::instrument;
@@ -64,10 +62,11 @@ enum Cli {
     RenderBenchmarks(RenderBenchmarksArgs),
 }
 
-#[instrument] // Anchor span to check for overhead
-pub async fn run() -> Result<()> {
+#[instrument(skip(environment))] // Anchor span to check for overhead
+pub async fn run(environment: Result<EnvironmentOptions>) -> Result<()> {
     let cli = Cli::parse();
-    let environment = EnvironmentOptions::new()?;
+    // Defer environment errors until after Clap handles requests like `--help`.
+    let environment = environment?;
     match cli {
         Cli::WheelMetadata(args) => wheel_metadata::wheel_metadata(args, environment).await?,
         Cli::ValidateZip(args) => validate_zip::validate_zip(args, environment).await?,

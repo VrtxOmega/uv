@@ -1002,3 +1002,34 @@ impl From<&EnvironmentOptions> for EnvironmentFlags {
         flags
     }
 }
+
+#[cfg(all(test, feature = "tracing-durations-export"))]
+mod tests {
+    use super::EnvironmentOptions;
+    use uv_static::EnvVars;
+
+    #[test]
+    fn parses_tracing_durations_file() {
+        temp_env::with_var(
+            EnvVars::TRACING_DURATIONS_FILE,
+            Some("/tmp/uv-tracing-durations.jsonl"),
+            || {
+                let options = EnvironmentOptions::new().unwrap();
+
+                assert_eq!(
+                    options.tracing_durations_file.as_deref(),
+                    Some(std::path::Path::new("/tmp/uv-tracing-durations.jsonl"))
+                );
+            },
+        );
+    }
+
+    #[test]
+    fn ignores_empty_tracing_durations_file() {
+        temp_env::with_var(EnvVars::TRACING_DURATIONS_FILE, Some(""), || {
+            let options = EnvironmentOptions::new().unwrap();
+
+            assert!(options.tracing_durations_file.is_none());
+        });
+    }
+}

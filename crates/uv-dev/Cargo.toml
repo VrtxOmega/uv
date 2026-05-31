@@ -31,7 +31,7 @@ uv-pep508 = { workspace = true }
 uv-pypi-types = { workspace = true }
 uv-preview = { workspace = true }
 uv-python = { workspace = true }
-uv-settings = { workspace = true, features = ["schemars"] }
+uv-settings = { workspace = true, features = ["schemars", "tracing-durations-export"] }
 uv-static = { workspace = true }
 uv-workspace = { workspace = true, features = ["schemars"] }
 

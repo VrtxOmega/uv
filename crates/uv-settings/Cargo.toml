@@ -67,3 +67,6 @@ schemars = [
   "uv-workspace/schemars",
 ]
 tracing-durations-export = []
+
+[dev-dependencies]
+temp-env = { workspace = true }
